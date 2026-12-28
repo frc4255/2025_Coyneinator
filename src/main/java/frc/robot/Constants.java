@@ -1,8 +1,6 @@
 package frc.robot;
 
-import java.util.EnumMap;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 import com.ctre.phoenix6.signals.InvertedValue;
@@ -12,14 +10,11 @@ import com.ctre.phoenix6.signals.SensorDirectionValue;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation2d;
+import edu.wpi.first.math.geometry.Translation3d;
 import edu.wpi.first.math.kinematics.SwerveDriveKinematics;
-import edu.wpi.first.math.system.plant.DCMotor;
-import edu.wpi.first.math.trajectory.TrapezoidProfile;
 import edu.wpi.first.math.util.Units;
-import edu.wpi.first.wpilibj.util.Color;
 import frc.lib.util.COTSTalonFXSwerveConstants;
 import frc.lib.util.SwerveModuleConstants;
-import edu.wpi.first.math.kinematics.SwerveDriveKinematics;
 
 
 public final class Constants {
@@ -62,6 +57,20 @@ public final class Constants {
         }
     }
 
+    public static final class PieceSensors {
+        public static final int CORAL_INTAKE_CHANNEL = -1;
+        public static final boolean CORAL_INTAKE_INVERTED = true;
+
+        public static final int CORAL_WRIST_CHANNEL = -1;
+        public static final boolean CORAL_WRIST_INVERTED = true;
+
+        public static final int ALGAE_INTAKE_CHANNEL = -1;
+        public static final boolean ALGAE_INTAKE_INVERTED = true;
+
+        public static final int ALGAE_END_EFFECTOR_CHANNEL = -1;
+        public static final boolean ALGAE_END_EFFECTOR_INVERTED = true;
+    }
+
     public static final Map<Character, Pose2d> BLUE_REEF_SCORINGS_POSITIONS = new HashMap<>();
 
     static {
@@ -98,8 +107,13 @@ public final class Constants {
         public static final double RollMaxLimit = 0; //TODO tune this for RAD
         public static final double RollMinLimit = 0; //TODO tune this for RAD
 
-        public static final int PITCH_MOTOR_ID = 4;
-        public static final int ROLL_MOTOR_ID = 5;
+        public static final int DIFFERENTIAL_LEFT_MOTOR_ID = 4;
+        public static final int DIFFERENTIAL_RIGHT_MOTOR_ID = 5;
+        public static final int DIFFERENTIAL_LEFT_ENCODER_ID = 14; // TODO configure actual ID
+        public static final int DIFFERENTIAL_RIGHT_ENCODER_ID = 15; // TODO configure actual ID
+        public static final double DIFFERENTIAL_MOTOR_TO_DIFF_GEAR_RATIO = 1.0; // TODO update: motor rotations per differential bevel rotation
+        public static final double DIFFERENTIAL_PITCH_GEAR_RATIO = 51.0; // TODO update: differential rotations per wrist pitch rotation
+        public static final double DIFFERENTIAL_ROLL_GEAR_RATIO = 60.0; // TODO update: differential rotations per wrist roll rotation
 
         public static final int END_EFFECTOR_MOTOR_ID = 6;
     }
@@ -127,6 +141,8 @@ public final class Constants {
             public static final double kG = 0; //TODO tune this
             public static final double kV = 0; //TODO tune this
             public static final double kA = 0; //TODO tune this
+
+            public static final double ZERO_OFFSET_RADIANS = 0.0;
         }
 
         public static final int LEFT_MOTOR_ID = 2;
@@ -145,6 +161,23 @@ public final class Constants {
 
     }
 
+    public static final class EndEffector {
+        public static final double INTAKE_CORAL_VOLTS = 7.0;
+        public static final double INTAKE_CORAL_HOLD_VOLTS = 2.0;
+        public static final double HANDOFF_CORAL_VOLTS = 5.0;
+        public static final double HOLD_CORAL_VOLTS = 1.0;
+        public static final double OUTTAKE_CORAL_VOLTS = -4.5;
+        public static final double OUTTAKE_CORAL_FAST_VOLTS = -7.0;
+
+        public static final double INTAKE_ALGAE_VOLTS = 5.5;
+        public static final double HOLD_ALGAE_VOLTS = 2.0;
+        public static final double OUTTAKE_ALGAE_VOLTS = -6.0;
+
+        public static final double CORAL_INTAKE_CURRENT_TRIGGER = 28.0;
+        public static final double CORAL_INTAKE_CURRENT_LIMIT = 40.0;
+        public static final double ALGAE_INTAKE_CURRENT_TRIGGER = 20.0;
+    }
+
     public static final class Grabber2D {
         public static final double armLength = 0.0; //Todo get real value
         public static final double ElevatorminHeight = 0.0; //Todo get real value
@@ -158,6 +191,58 @@ public final class Constants {
     }
 
 
+    public static final class SuperstructureVisualization {
+        private SuperstructureVisualization() {}
+
+        public static final class Manipulator {
+            private Manipulator() {}
+            public static final Translation3d PIVOT_MOUNT = new Translation3d(-0.2667, 0.0, 0.3048);
+            public static final Translation3d PIVOT_TO_ELEVATOR = new Translation3d(0.0, 0.0, 0.0);
+            public static final Translation3d ELEVATOR_TO_PITCH = new Translation3d(0.61595, 0.0, 0.0);
+            public static final Translation3d PITCH_TO_ROLL = new Translation3d(0.053887, 0.0, 0.0);
+            public static final Translation3d ROLL_AXIS = new Translation3d(1.0, 0.0, 0.0);
+        }
+
+        public static final class GroundIntake {
+            private GroundIntake() {}
+
+            public static final Translation3d BASE_MOUNT = new Translation3d(0.333, 0.0, 0.220);
+        }
+
+        public static final boolean ENABLE_ANIMATION = false;
+        public static final double ANIMATION_PERIOD_SECONDS = 6.0;
+        public static final double ANIMATION_PIVOT_SWING_DEGREES = 20.0;
+        public static final double ANIMATION_ELEVATOR_TRAVEL_METERS = 0.3;
+        public static final double ANIMATION_PITCH_SWING_DEGREES = 30.0;
+        public static final double ANIMATION_ROLL_SWING_DEGREES = 45.0;
+        public static final double ANIMATION_GROUND_PITCH_SWING_DEGREES = 25.0;
+    }
+
+
+    public static final class GroundIntake {
+        public static final int PITCH_LEADER_MOTOR_ID = 7;
+        public static final int PITCH_FOLLOWER_MOTOR_ID = 8;
+        public static final int ROLLER_MOTOR_ID = 9;
+
+        public static final int CORAL_SENSOR_ROBORIO_DIGITAL_CHANNEL = 0; //TODO find real value.
+        public static final double PITCH_GEAR_RATIO = 1.0; // TODO: Update with the real ground intake gear ratio.
+
+        public static final double ZERO_OFFSET_RADIANS = 0.0;
+
+        public static final double PITCH_KS = 0.0;
+        public static final double PITCH_KG = 0.0;
+        public static final double PITCH_KV = 0.0;
+        public static final double PITCH_KA = 0.0;
+
+        public static final double PITCH_KP = 1.0;
+        public static final double PITCH_KI = 0.0;
+        public static final double PITCH_KD = 0.0;
+
+        public static final double PITCH_MAX_VELOCITY_RAD_PER_SEC = 4.0;
+        public static final double PITCH_MAX_ACCEL_RAD_PER_SEC_SQ = 10.0;
+        public static final double PITCH_POSITION_TOLERANCE_RADIANS = Math.toRadians(2.0);
+    }
+    
     public static final class Swerve {
 
         public static final double ROBOT_MASS_KG = 64; //TODO get real value with bumpers and battery
@@ -249,9 +334,13 @@ public final class Constants {
         public static final NeutralModeValue angleNeutralMode = NeutralModeValue.Coast;
         public static final NeutralModeValue driveNeutralMode = NeutralModeValue.Brake;
 
+        
+
+        /*bottom right -> 0, bottom left -> 1, top right -> 2, top left -> 3 */
         /* Module Specific Constants */
         /* Front Left Module - Module 0 */
-        public static final class Mod0 { //TODO: This must be tuned to specific robot
+        /* driveMotorID = 3, angleMotorID = 4, canCoderID = 1 */
+        public static final class Mod3 { //TODO: This must be tuned to specific robot
             public static final int driveMotorID = 3;
             public static final int angleMotorID = 4;
             public static final int canCoderID = 1;
@@ -261,7 +350,8 @@ public final class Constants {
         }
 
         /* Front Right Module - Module 1 */
-        public static final class Mod1 { //TODO: This must be tuned to specific robot
+        /* driveMotorID = 1, angleMotorID = 2, canCoderID = 2*/
+        public static final class Mod2 { //TODO: This must be tuned to specific robot
             public static final int driveMotorID = 1;
             public static final int angleMotorID = 2;
             public static final int canCoderID = 2;
@@ -271,7 +361,8 @@ public final class Constants {
         }
 
         /* Back Left Module - Module 2 */
-        public static final class Mod2 { //TODO: This must be tuned to specific robot
+        /* driveMotorID = 5, angleMotorID = 6, canCoderID = 4 */
+        public static final class Mod1 { //TODO: This must be tuned to specific robot
             public static final int driveMotorID = 5;
             public static final int angleMotorID = 6;
             public static final int canCoderID = 4;
@@ -281,7 +372,8 @@ public final class Constants {
         }
 
          /* Back Right Module - Module 3 */
-        public static final class Mod3 { //TODO: This must be tuned to specific robot
+         /* driveMotorID = 7, angleMotorID = 8, canCoderID = 3 */
+        public static final class Mod0 { //TODO: This must be tuned to specific robot
             public static final int driveMotorID = 7;
             public static final int angleMotorID = 8;
             public static final int canCoderID = 3;
